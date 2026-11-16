@@ -9,11 +9,11 @@ Sou da **[Arti'z Gran](https://artizgran.com.br)**, marmoraria em São Paulo com
 Aqui no GitHub fica o meu lado de código: o sistema que usamos no dia a dia da empresa e os projetos que faço por fora.
 
 <div align="center">
-  <a href="https://artizgran.com.br"><img src="https://img.shields.io/badge/artizgran.com.br-1C1916?style=for-the-badge&logo=googlemaps&logoColor=D1B06B" alt="Site da Arti'z Gran"></a>
-  <a href="https://instagram.com/artizgran"><img src="https://img.shields.io/badge/%40artizgran-1C1916?style=for-the-badge&logo=instagram&logoColor=D1B06B" alt="Instagram da Arti'z Gran"></a>
-  <a href="https://instagram.com/lucas.artiz"><img src="https://img.shields.io/badge/%40lucas.artiz-1C1916?style=for-the-badge&logo=instagram&logoColor=D1B06B" alt="Meu Instagram"></a>
-  <a href="mailto:lucasartiz@icloud.com"><img src="https://img.shields.io/badge/E--mail-1C1916?style=for-the-badge&logo=icloud&logoColor=D1B06B" alt="E-mail"></a>
-  <a href="https://www.linkedin.com/in/lucaas/"><img src="https://img.shields.io/badge/LinkedIn-1C1916?style=for-the-badge&logo=linkedin&logoColor=D1B06B" alt="LinkedIn"></a>
+  <a href="https://artizgran.com.br"><img src="https://img.shields.io/badge/artizgran.com.br-1C1916?style=for-the-badge&logo=googlemaps&logoColor=D1B06B" target="_blank" alt="Site da Arti'z Gran"></a>
+  <a href="https://instagram.com/artizgran"><img src="https://img.shields.io/badge/%40artizgran-1C1916?style=for-the-badge&logo=instagram&logoColor=D1B06B" target="_blank" alt="Instagram da Arti'z Gran"></a>
+  <a href="https://instagram.com/lucas.artiz"><img src="https://img.shields.io/badge/%40lucas.artiz-1C1916?style=for-the-badge&logo=instagram&logoColor=D1B06B" target="_blank" alt="Meu Instagram"></a>
+  <a href="mailto:lucasartiz@icloud.com"><img src="https://img.shields.io/badge/E--mail-1C1916?style=for-the-badge&logo=icloud&logoColor=D1B06B" target="_blank" alt="E-mail"></a>
+  <a href="https://www.linkedin.com/in/lucaas/"><img src="https://img.shields.io/badge/LinkedIn-1C1916?style=for-the-badge&logo=linkedin&logoColor=D1B06B" target="_blank" alt="LinkedIn"></a>
 </div>
 
 <br>
