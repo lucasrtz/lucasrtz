@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arti’z Gran · Tipos de borda</title>
+<style>
+@font-face{font-family:Cormorant;font-weight:300;src:url(fonts/cormorant-garamond-latin-300-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:300;font-style:italic;src:url(fonts/cormorant-garamond-latin-300-italic.woff2)}
+@font-face{font-family:Cormorant;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:300;src:url(fonts/montserrat-latin-300-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2)}
+:root{--gold:#d4ae62;--gold2:#f0d79a;--cream:#f4ecdc;--wall:#1d1b19}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--wall);font-family:Montserrat,sans-serif;color:var(--cream)}
+.layer{position:absolute;inset:0}
+#gl{position:absolute;inset:0}
+#luz{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;
+  background:repeating-linear-gradient(112deg,rgba(255,236,200,0) 0px,rgba(255,236,200,0) 120px,rgba(255,236,200,.55) 180px,rgba(255,236,200,.55) 330px,rgba(255,236,200,0) 390px,rgba(255,236,200,0) 520px)}
+#lado{opacity:0}
+#lado .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#2b2723 0%,#1b1917 60%,#121110 100%)}
+#titulo{position:absolute;left:84px;top:170px;font-family:Cormorant;font-weight:500;font-size:120px;line-height:1.0;white-space:pre;color:var(--cream);text-shadow:0 4px 30px rgba(0,0,0,.45)}
+#titulo .cur{display:inline-block;width:5px;height:.82em;background:var(--gold);margin-left:8px;vertical-align:-0.06em}
+#marca{position:absolute;left:88px;top:118px;font-family:Montserrat;font-weight:500;font-size:24px;letter-spacing:.5em;color:var(--gold)}
+#ideal{position:absolute;left:84px;right:84px;bottom:250px;opacity:0}
+#ideal .k{font-family:Montserrat;font-weight:500;font-size:24px;letter-spacing:.45em;color:var(--gold)}
+#ideal .v{font-family:Cormorant;font-style:italic;font-weight:300;font-size:58px;line-height:1.1;margin-top:12px;color:var(--cream)}
+#ideal .bar{width:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(212,174,98,0));margin-top:22px}
+#fim{opacity:0;background:rgba(10,9,8,.82)}
+.center{position:absolute;left:0;right:0;text-align:center}
+.brand{font-family:Cormorant;font-weight:500;font-size:84px;letter-spacing:.3em;text-transform:uppercase;
+  background:linear-gradient(100deg,#9c7633,#d4ae62 30%,#f6e7b8 50%,#d4ae62 70%,#9c7633);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:Montserrat;font-weight:500;letter-spacing:.5em;font-size:24px;color:#e7dabd}
+.btn{position:absolute;left:50%;top:1120px;transform:translateX(-50%);display:flex;align-items:center;gap:24px;padding:30px 54px;border-radius:999px;background:#111;border:2px solid var(--gold);white-space:nowrap}
+.btn span{font-family:Montserrat;font-weight:600;font-size:38px;color:#fff}
+svg text{font-family:Montserrat;font-weight:500}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="luz"></div>
+  <div class="layer" id="lado"><div class="bg"></div><svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0"></svg></div>
+  <div id="marca">ARTI’Z GRAN</div>
+  <div id="titulo"></div>
+  <div id="ideal"><div class="k">IDEAL PARA</div><div class="v" id="idealTxt"></div><div class="bar" id="idealBar"></div></div>
+  <div class="layer" id="fim">
+    <div class="center" style="top:560px"><div class="brand" id="logoTxt">Arti’z Gran</div><img id="logoImg" style="display:none;margin:0 auto;max-width:640px;max-height:240px"></div>
+    <div class="center eyebrow" style="top:720px">MÁRMORES · GRANITOS · QUARTZITOS</div>
+    <div class="center" style="top:860px;font-family:Cormorant;font-style:italic;font-weight:300;font-size:70px;line-height:1.1">Qual borda combina<br>com o seu projeto?</div>
+    <div class="btn"><svg width="58" height="58" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#25D366"/><path d="M32 13c-10.5 0-19 8.2-19 18.4 0 3.6 1.1 7 3 9.8L14 51l10.2-2.7c2.4 1.2 5 1.8 7.8 1.8 10.5 0 19-8.2 19-18.4S42.5 13 32 13z" fill="#fff"/><path d="M25.6 23.5c-.5-1-1-1-1.4-1h-1.2c-.4 0-1.1.2-1.7.8s-2.2 2.1-2.2 5.2 2.2 6 2.5 6.4c.3.4 4.3 6.8 10.6 9.3 5.2 2 6.3 1.6 7.4 1.5 1.1-.1 3.6-1.5 4.1-2.9.5-1.4.5-2.6.4-2.9-.2-.3-.6-.4-1.2-.7s-3.6-1.8-4.1-2c-.6-.2-1-.3-1.4.3-.4.6-1.6 2-1.9 2.4-.4.4-.7.4-1.3.1-.6-.3-2.6-.9-4.9-3-1.8-1.6-3-3.6-3.4-4.2-.4-.6 0-.9.3-1.2.3-.3.6-.7.9-1.1.3-.4.4-.6.6-1 .2-.4.1-.8 0-1.1-.1-.3-1.4-3.4-1.9-4.7z" fill="#25D366"/></svg><span>(11) 91051-2289</span></div>
+    <div class="center" style="top:1290px;font-family:Montserrat;font-weight:300;font-size:30px;color:#d9cdb3">Showroom · Av. do Oratório, 3726A<br>Jd. Guairaca · São Paulo/SP</div>
+    <div class="center eyebrow" style="top:1460px;font-size:26px;letter-spacing:.3em">@ARTIZGRAN</div>
+  </div>
+</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './lib/RoomEnvironment.js';
+import { PERFIS, L } from './perfis.js';
+
+const P = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+
+// ---------- linha do tempo (segundos por bloco: abertura, 7 bordas, fechamento)
+let SEG = [6, 6, 6, 6, 6, 6, 6, 6, 6]; // 2 compassos de 80 bpm cada
+try { const r = await fetch('tempos.json'); if (r.ok) SEG = (await r.json()).segmentos; } catch (e) {}
+const START = SEG.reduce((a, d, i) => (a.push(i ? a[i - 1] + SEG[i - 1] : 0), a), []);
+window.DUR = SEG.reduce((a, b) => a + b, 0);
+
+// ---------- 3D
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1d1b19);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+const cam = new THREE.PerspectiveCamera(32, 1080 / 1920, 0.01, 20);
+
+const sun = new THREE.DirectionalLight(0xffe6c4, 2.6);
+sun.position.set(1.2, 1.6, 1.0); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6;
+Object.assign(sun.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.1, far: 6 });
+scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xfff4e6, 0x201c18, 0.35));
+const rim = new THREE.PointLight(0xd4ae62, 0.6, 3); rim.position.set(0.3, 0.1, 0.5); scene.add(rim);
+
+const tex = await new Promise(r => new THREE.TextureLoader().load('assets/pedra.jpg', r, undefined, () =>
+  new THREE.TextureLoader().load('assets/crystal_mint.jpg', r)));
+tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.MirroredRepeatWrapping;
+tex.repeat.set(1 / 70, 1 / 70); tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const stoneMat = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 });
+
+const COMP = 140; // comprimento da bancada (cm)
+const tampos = PERFIS.map(p => {
+  const sh = new THREE.Shape(); p.pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, { depth: COMP, bevelEnabled: false, curveSegments: 24 });
+  const m = new THREE.Mesh(g, stoneMat); m.scale.setScalar(0.01); m.position.z = -COMP * 0.01;
+  m.castShadow = m.receiveShadow = true; m.visible = false; scene.add(m); return m;
+});
+// gabinete, parede e piso
+const cabMat = new THREE.MeshStandardMaterial({ color: 0x2b2825, roughness: 0.55, metalness: 0.05 });
+const cab = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.84, 1.36), cabMat);
+cab.position.set(-0.06 - 0.27, -0.02 - 0.42, -0.70); cab.castShadow = cab.receiveShadow = true; scene.add(cab);
+const puxador = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 1.2), new THREE.MeshStandardMaterial({ color: 0xc9a25c, metalness: 1, roughness: 0.3 }));
+puxador.position.set(-0.055, -0.09, -0.70); // sem puxador visível
+const fendas = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.82, 0.004), new THREE.MeshStandardMaterial({ color: 0x111111 }));
+fendas.position.set(-0.058, -0.44, -0.70);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshStandardMaterial({ color: 0x3a342e, roughness: 0.95 }));
+wall.rotation.y = Math.PI / 2; wall.position.set(-0.62, 0.5, 0); wall.receiveShadow = true; scene.add(wall);
+const wall2 = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshStandardMaterial({ color: 0x302b26, roughness: 0.95 }));
+wall2.position.set(0, 0.5, -1.45); wall2.receiveShadow = true; scene.add(wall2);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({ color: 0x24201c, roughness: 0.8 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.86; floor.receiveShadow = true; scene.add(floor);
+
+function camPose(t, k) {
+  if (P.has('cam')) { const c = P.get('cam').split(',').map(Number); cam.position.set(c[0], c[1], c[2]); cam.lookAt(c[3], c[4], c[5]); return; }
+  // órbita lenta ao redor da quina da bancada
+  const a = 0.785 + 0.09 * Math.sin(t * 0.23 + k);
+  const dist = 0.78 + 0.04 * Math.sin(t * 0.15 + k * 2);
+  cam.position.set(Math.sin(a) * dist, 0.15 + 0.015 * Math.sin(t * 0.19), Math.cos(a) * dist);
+  cam.lookAt(-0.08, -0.03, -0.05);
+}
+
+// ---------- vista lateral (SVG)
+const S = 64, X0 = 760, Y0 = 1000; // px por cm e origem
+const px = x => X0 + x * S, py = y => Y0 - y * S;
+const NS = 'http://www.w3.org/2000/svg';
+const svg = $('svg');
+svg.innerHTML = `<defs><pattern id="pedra" patternUnits="userSpaceOnUse" width="1400" height="2480" x="-300" y="-600">
+  <image href="assets/pedra.jpg" onerror="this.setAttribute('href','assets/crystal_mint.jpg')" width="1400" height="2480" preserveAspectRatio="xMidYMid slice"/></pattern>
+  <linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <rect x="0" y="${py(-2)}" width="${px(-6)}" height="1000" fill="#2b2825"/><rect x="${px(-6) - 6}" y="${py(-2)}" width="6" height="1000" fill="#1b1917"/>
+  <g id="sec"></g><g id="anot"></g>`;
+const gSec = svg.querySelector('#sec'), gAnot = svg.querySelector('#anot');
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+const vistas = PERFIS.map(p => {
+  const d = 'M' + p.pts.map(([x, y]) => `${px(x).toFixed(1)},${py(y).toFixed(1)}`).join(' L') + ' Z';
+  const g = el('g', { opacity: 0 }, gSec);
+  el('path', { d, fill: 'url(#pedra)' }, g);
+  el('path', { d, fill: 'url(#brilho)' }, g);
+  const contorno = el('path', { d, fill: 'none', stroke: '#e2bd6c', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
+  const len = contorno.getTotalLength(); contorno.style.strokeDasharray = len;
+  const costuras = p.costuras.map(([a, b]) => el('line', { x1: px(a[0]), y1: py(a[1]), x2: px(b[0]), y2: py(b[1]), stroke: '#e2bd6c', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, g));
+  const anot = el('g', { opacity: 0 }, gAnot);
+  for (const c of p.cotas) {
+    if (c.t === 'v') {
+      const x = px(c.x), lx = c.esquerda ? x - 18 : x + 18;
+      el('line', { x1: x, y1: py(c.y0), x2: x, y2: py(c.y1), stroke: '#e2bd6c', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, anot);
+      for (const y of [c.y0, c.y1]) el('line', { x1: x - 12, y1: py(y), x2: x + 12, y2: py(y), stroke: '#e2bd6c', 'stroke-width': 2 }, anot);
+      const lines = c.label.split('\n');
+      lines.forEach((ln, i) => el('text', { x: lx, y: (py(c.y0) + py(c.y1)) / 2 + 10 + (i - (lines.length - 1) / 2) * 34, fill: '#f4ecdc', 'font-size': 30, 'text-anchor': c.esquerda ? 'end' : 'start' }, anot).textContent = ln);
+    } else {
+      const y = py(c.y);
+      el('line', { x1: px(c.x0), y1: y, x2: px(c.x1), y2: y, stroke: '#e2bd6c', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, anot);
+      el('text', { x: (px(c.x0) + px(c.x1)) / 2, y: y - 16, fill: '#f4ecdc', 'font-size': 30, 'text-anchor': 'middle' }, anot).textContent = c.label;
+    }
+  }
+  for (const c of p.chamadas) {
+    const ax = px(c.x), ay = py(c.y), bx = px(c.x + c.dx), by = py(c.y + c.dy);
+    el('circle', { cx: ax, cy: ay, r: 7, fill: '#e2bd6c' }, anot);
+    el('polyline', { points: `${ax},${ay} ${ax},${by} ${bx},${by}`, fill: 'none', stroke: '#e2bd6c', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, anot);
+    el('text', { x: bx - 14, y: by + 10, fill: '#f4ecdc', 'font-size': 32, 'text-anchor': 'end' }, anot).textContent = c.label;
+  }
+  return { g, contorno, len, costuras, anot };
+});
+
+// ---------- logo opcional
+window.logoReady = new Promise(res => { const i = new Image(); i.onload = () => { $('logoImg').src = i.src; $('logoImg').style.display = 'block'; $('logoTxt').style.display = 'none'; res(); }; i.onerror = res; i.src = 'assets/logo.png'; });
+
+function typed(txt, p) { const n = Math.round(txt.length * clamp(p)); return txt.slice(0, n); }
+
+window.render = t => {
+  const blink = (Math.floor(t * 2) % 2) === 0;
+  let i = START.findIndex((s, k) => t >= s && t < s + SEG[k]); if (i < 0) i = SEG.length - 1;
+  const a = START[i], D = SEG[i], lt = t - a;
+  const nb = PERFIS.length;
+  // qual tampo aparece em 3D
+  const k3 = i === 0 ? 0 : Math.min(nb - 1, i - 1);
+  tampos.forEach((m, j) => m.visible = j === k3);
+  camPose(t, i * 0.7);
+  renderer.render(scene, cam);
+
+  // título
+  let title = '', cursor = false;
+  if (i === 0) { title = typed('7 tipos\nde borda', prog(lt, 0.6, 2.2)); cursor = lt < 2.3 || blink; }
+  else if (i <= nb) { const p = PERFIS[i - 1]; title = typed(p.nome, prog(lt, 0.15, 0.15 + 0.07 * p.nome.length)); cursor = lt < 0.25 + 0.07 * p.nome.length || blink; }
+  $('titulo').innerHTML = title.replace(/</g, '&lt;') + (cursor && i <= nb ? '<span class="cur"></span>' : '');
+  $('titulo').style.opacity = i <= nb ? (i === nb ? 1 - prog(lt, D - 0.4, D) : 1) : 0;
+  $('marca').style.opacity = i <= nb ? 1 : 0;
+
+  // vista lateral
+  let side = 0;
+  if (i >= 1 && i <= nb) {
+    side = Math.min(ease(prog(lt, 0.9, 1.4)), 1 - ease(prog(lt, D - 1.1, D - 0.5)));
+    vistas.forEach((v, j) => v.g.setAttribute('opacity', j === i - 1 ? 1 : 0));
+    const v = vistas[i - 1];
+    v.contorno.style.strokeDashoffset = v.len * (1 - ease(prog(lt, 1.3, 2.6)));
+    v.costuras.forEach(c => c.setAttribute('opacity', prog(lt, 2.4, 2.8)));
+    vistas.forEach((w, j) => w.anot.setAttribute('opacity', j === i - 1 ? eOut(prog(lt, 2.3, 3.0)) : 0));
+    const id = $('ideal');
+    id.style.opacity = Math.min(eOut(prog(lt, 3.0, 3.6)), 1 - ease(prog(lt, D - 1.1, D - 0.6)));
+    id.style.transform = `translateY(${(1 - eOut(prog(lt, 3.0, 3.6))) * 30}px)`;
+    $('idealTxt').textContent = PERFIS[i - 1].ideal;
+    $('idealBar').style.width = 520 * ease(prog(lt, 3.2, 4.2)) + 'px';
+  } else { $('ideal').style.opacity = 0; }
+  $('lado').style.opacity = side;
+  $('luz').style.opacity = 0.55 * (1 - side);
+
+  // fechamento
+  $('fim').style.opacity = i === SEG.length - 1 ? eOut(prog(lt, 0, 0.8)) : 0;
+};
+
+window.ready = Promise.all([document.fonts.ready, window.logoReady]);
+if (!P.has('render')) { const t0 = performance.now(); (function loop() { window.render(((performance.now() - t0) / 1000) % window.DUR); requestAnimationFrame(loop); })(); }
+</script>
+</body>
+</html>
