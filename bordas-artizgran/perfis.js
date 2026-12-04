@@ -43,10 +43,10 @@ export const PERFIS = [
   },
   {
     id: 'boleado-duplo', nome: 'boleado duplo',
-    sub: 'bancada + filete colado por baixo',
+    sub: 'filete colado por baixo, arredondado por inteiro',
     ideal: 'cozinhas e lavatórios clássicos',
-    pts: [[-L, 0], [-1, 0], ...arc(-1, -1, 1, 90, -90), ...arc(-1, -3, 1, 90, -90).slice(1), [-5, -4], [-5, -2], [-L, -2]],
-    costuras: [[[-5, -2], [-1, -2]]],
+    pts: [[-L, 0], [-2, 0], ...arc(-2, -2, 2, 90, -90, 28), [-5, -4], [-5, -2], [-L, -2]],
+    costuras: [[[-5, -2], [0, -2]]],
     cotas: [{ t: 'v', x: 1.1, y0: 0, y1: -2, label: '2 cm' }, { t: 'v', x: 1.1, y0: -2, y1: -4, label: '2 cm' }],
     chamadas: [{ x: -3.5, y: -2, label: 'filete colado', dy: 4.2, dx: -3.5, abaixo: true }],
   },
