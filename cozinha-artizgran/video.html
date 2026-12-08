@@ -384,14 +384,14 @@ function poeRastro(fn, ta, t, mat) {
 // ================= DOM: legendas, tags, etiquetas
 const legEl = $('leg'), tagEl = $('tag'), titEl = $('titulo'), notaEl = $('nota'), etqEl = $('etiquetas');
 const palavras = s => s.split(' ').map(w => ({ w: w.replace(/\*/g, ''), hl: /\*/.test(w) }));
-CENAS.forEach(c => (c.legs || []).forEach(l => l.push(palavras(l[2]))));
+CENAS.forEach(c => (c.legs || []).forEach(l => { l.ws = palavras(l[2]); l.te = l[3] ?? (l[0] + (l[1] - l[0]) * 0.78); }));
 const etqs = []; CENAS.forEach(c => (c.etiq || []).forEach(e => { const d = document.createElement('div'); d.className = 'et ' + e.cls; d.textContent = e.txt; etqEl.appendChild(d); etqs.push({ ...e, d }); }));
 titEl.innerHTML = CENAS[0].titulo.replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
 let legKey = '';
 function poeLegenda(t, c) {
   const l = (c.legs || []).find(l => t >= l[0] && t < l[1]);
   if (!l) { legEl.innerHTML = ''; legKey = ''; return; }
-  const ws = l[3], dur = (l[1] - l[0]) * 0.78, n = ws.length;
+  const ws = l.ws, dur = Math.max(0.2, l.te - l[0] - 0.1), n = ws.length;
   const k = l[2]; if (legKey !== k) { legEl.innerHTML = ws.map(w => `<span>${w.w}</span>`).join(' '); legKey = k; }
   const spans = legEl.children;
   for (let i = 0; i < n; i++) {
@@ -436,7 +436,7 @@ function bancada(t, ci) {
     if (vis) { estica(g.corpo, a, bb, upY, upY + 0.72, ZW, -0.3); estica(g.porta, a + 0.004, bb - 0.004, upY + 0.004, upY + 0.716, -0.3, -0.28); estica(g.fita, a + 0.03, bb - 0.03, upY - 0.008, upY, -0.33, -0.31); } });
   estica(tR, -0.38, runEnd + 0.02, CB, CT, ZW, 0.02);
   // frontão (10 cm) e painel até a coifa
-  const fr = sm(prog(t, 64.8, 65.6)), pn = sm(prog(t, 66.6, 67.8));
+  const fr = sm(prog(t, 64.8, 65.6)), pn = sm(prog(t, 67.2, 68.3));
   frontao.visible = fr > 0; estica(frontao, -1.82, runEnd + 0.02, CT, CT + 0.1 * fr, ZW, ZW + 0.02);
   painel.visible = pn > 0; estica(painel, COOKX - 0.42, COOKX + 0.42, CT + 0.1, lerp(CT + 0.1, 1.62, pn), ZW, ZW + 0.018);
   return { runEnd, upY, fr };
@@ -475,7 +475,7 @@ function agua(t, ci) {
 
 function noite(t) {
   const n = sm(prog(t, 70.0, 70.6)) * (1 - sm(prog(t, 78.0, 78.6)));
-  const led = sm(prog(t, 74.3, 74.55)) * (1 - sm(prog(t, 78.0, 78.6)));
+  const led = sm(prog(t, 74.9, 75.15)) * (1 - sm(prog(t, 78.0, 78.6)));
   hemi.intensity = lerp(1.25, 0.18, n); sun.intensity = lerp(2.2, 0.0, n); scene.environment = n > 0.5 ? null : envTex;
   scene.background.copy(BG).lerp(BGN, n);
   M.janela.color.setRGB(...[lerp(0.84, 0.1, n), lerp(0.93, 0.12, n), lerp(0.96, 0.22, n)]);
@@ -489,7 +489,7 @@ function poePanela(t, ci) {
   panela.visible = t >= 31 || ci === 1;
   const base = new THREE.Vector3(COOKX + 0.15, CT + 0.009, -0.18);
   if (ci === 8) {
-    const hit = 53.4, u = prog(t, hit, hit + 0.55);
+    const hit = 53.75, u = prog(t, hit, hit + 0.55);
     if (t < hit) { panela.position.copy(base); panela.rotation.set(0, -0.6, 0); }
     else { const p = eOut(u); panela.position.set(lerp(base.x, 1.2, p), base.y + Math.sin(Math.PI * u) * 0.25 - (CT - 0.02) * u * u, lerp(base.z, 0.55, p));
       panela.rotation.set(-u * 2.6, -0.6 + u * 2, u * 1.2); if (u >= 1) { panela.position.y = 0.04; } }
@@ -520,9 +520,9 @@ function personagens(t, ci, mundo) {
     case 4: case 5: {
       // pé bate (4) / encaixa (5)
       let z = 0.27, y = 0;
-      if (ci === 4) { const k = prog(t, 22.9, 23.15); z = lerp(0.34, 0.22, sm(k)); if (t > 23.15) z = 0.22 + 0.08 * eOut(prog(t, 23.15, 23.5)); }
+      if (ci === 4) { const k = prog(t, 23.55, 23.8); z = lerp(0.34, 0.22, sm(k)); if (t > 23.8) z = 0.22 + 0.08 * eOut(prog(t, 23.8, 24.15)); }
       else { z = t < 29.0 ? 0.3 : lerp(0.3, 0.16, sm(prog(t, 29.0, 29.6))); }
-      const dor = ci === 4 ? win(t, 23.15, 24.8, 0.2) : 0;
+      const dor = ci === 4 ? win(t, 23.8, 24.95, 0.2) : 0;
       pose(A, { x: 0.3, z, y, ry: PI, ...lavar(t), cabX: -0.3 * dor, incl: 0.12 - 0.1 * dor });
       if (dor) { A.pR.coxa.rotation.x = -0.6 * dor; A.pR.joelho.rotation.x = 1.1 * dor; }
       break;
@@ -530,9 +530,9 @@ function personagens(t, ci, mundo) {
     case 6: {
       if (t < 32.6) pose(A, { x: 0.6, z: 0.42, ry: PI, bR: [-0.9 + 0.2 * Math.sin(t * 6), 0], incl: 0.08 });
       else andar(A, rotaCozinha, t);
-      const corta = t > 34.6 && t < 35.8, cebola = win(t, 35.8, 37.0, 0.15);
+      const corta = t > 34.4 && t < 35.6, cebola = win(t, 35.6, 36.8, 0.15);
       if (corta) A.bR.omb.rotation.x = -1.1 + 0.25 * Math.sin(t * 28);
-      if (t > 35.8 && t < 37.0) { A.root.position.y = Math.abs(Math.sin((t - 35.8) * 8)) * 0.06; A.bR.omb.rotation.set(0, 0, 2.6 * cebola); A.bL.omb.rotation.set(0, 0, -2.6 * cebola); A.root.rotation.y = lerp(PI, 0.25, cebola); }
+      if (t > 35.6 && t < 36.8) { A.root.position.y = Math.abs(Math.sin((t - 35.6) * 8)) * 0.06; A.bR.omb.rotation.set(0, 0, 2.6 * cebola); A.bL.omb.rotation.set(0, 0, -2.6 * cebola); A.root.rotation.y = lerp(PI, 0.25, cebola); }
       if (t > 33.3 && t < 34.6) { tomate.visible = true; A.root.updateMatrixWorld(true); tomate.position.copy(maoMundo(A)); }
       else if (t >= 34.6 && t < 37.0) { tomate.visible = true; tomate.position.set(-0.15, CT + 0.065, -0.25); }
       poeRastro(s => rota(rotaCozinha, s), 32.6, t, rastroMat);
@@ -548,8 +548,8 @@ function personagens(t, ci, mundo) {
       break;
     }
     case 8: {
-      const r = andar(A, [[52.7, 1.75, 0.32], [54.4, 0.0, 0.32]], t, { ry: -PI / 2 });
-      if (t > 53.4 && t < 54.6) { const s = win(t, 53.4, 54.6, 0.12); A.bR.omb.rotation.set(0, 0, 2.4 * s); A.bL.omb.rotation.set(0, 0, -2.4 * s); A.cab.rotation.y = 0.8 * s; }
+      const r = andar(A, [[53.05, 1.75, 0.32], [54.75, 0.0, 0.32]], t, { ry: -PI / 2 });
+      if (t > 53.75 && t < 54.95) { const s = win(t, 53.75, 54.95, 0.12); A.bR.omb.rotation.set(0, 0, 2.4 * s); A.bL.omb.rotation.set(0, 0, -2.4 * s); A.cab.rotation.y = 0.8 * s; }
       break;
     }
     case 9: pose(A, { x: 0.6, z: 0.44, ry: PI, bR: [-0.9 + 0.2 * Math.sin(t * 6), 0], incl: 0.08, cabY: prog(t, 56.6, 57.2) * 0.5 }); break;
@@ -557,10 +557,10 @@ function personagens(t, ci, mundo) {
     case 12: case 13: pose(A, { x: -0.15, z: 0.42, ry: PI, bR: [-1.1 + 0.25 * Math.sin(t * 22), 0], bL: [-0.9, 0.15], incl: 0.15, cabX: 0.25 }); break;
     case 14: case 15: {
       let incl = 0.1, bR = [-0.9, 0], z = 0.3;
-      if (ci === 14) { incl = lerp(0.1, 0.62, sm(prog(t, 79.2, 79.85))); if (t > 79.85) { const r = eOut(prog(t, 79.85, 80.2)); incl = lerp(0.62, -0.08, r); bR = [-2.9 * win(t, 79.9, 81.4, 0.2), -0.4]; } }
-      else { incl = 0.1 + 0.5 * win(t, 83.8, 84.7, 0.3); if (t > 84.8) bR = [-2.6 * sm(prog(t, 84.8, 85.1)), 0.2]; }
+      if (ci === 14) { incl = lerp(0.1, 0.62, sm(prog(t, 78.7, 79.3))); if (t > 79.3) { const r = eOut(prog(t, 79.3, 79.65)); incl = lerp(0.62, -0.08, r); bR = [-2.9 * win(t, 79.35, 81.4, 0.2), -0.4]; } }
+      else { incl = 0.1 + 0.5 * win(t, 83.8, 84.7, 0.3); if (t > 85.15) bR = [-2.6 * sm(prog(t, 85.15, 85.45)), 0.2]; }
       pose(A, { x: -0.15, z, ry: PI, incl, bR, bL: [-0.9, 0.1] });
-      if (ci === 15 && t > 84.8) A.root.rotation.y = lerp(PI, 0.6, sm(prog(t, 84.8, 85.2)));
+      if (ci === 15 && t > 85.15) A.root.rotation.y = lerp(PI, 0.6, sm(prog(t, 85.15, 85.55)));
       break;
     }
     case 16: {
@@ -575,7 +575,7 @@ function personagens(t, ci, mundo) {
       quem.forEach(([c, xs, x0], i) => {
         const tSent = 93.3 + i * 0.25;
         if (t < tSent) andar(c, [[89.5, x0, 2.95], [92.4 + i * 0.25, x0, 2.95], [tSent, xs, 2.42]], t, { ry: 0 });
-        else { const s = sm(prog(t, tSent, tSent + 0.4)); pose(c, { x: xs, z: 2.42, ry: lerp(0, PI, s), sent: s, bR: ci >= 18 ? [-2.4 * win(t, 99.5 + i * 0.2, 101.9, 0.25), 0.3] : [-0.4, 0], bL: [-0.4, 0] }); }
+        else { const s = sm(prog(t, tSent, tSent + 0.4)); pose(c, { x: xs, z: 2.42, ry: lerp(0, PI, s), sent: s, bR: ci >= 18 ? [-2.4 * win(t, 100.2 + i * 0.2, 102.6, 0.25), 0.3] : [-0.4, 0], bL: [-0.4, 0] }); }
       });
       break;
     }
@@ -614,9 +614,9 @@ window.render = t => {
   titEl.style.transform = `scale(${0.8 + 0.2 * back(prog(t, 0.2, 0.6))})`;
   poeTag(t, c); poeLegenda(t, c); poeEtiquetas(t);
   notaEl.textContent = c.nota || ''; notaEl.style.opacity = c.nota ? win(t, c.t0 + 0.4, c.t1, 0.3) : 0;
-  const fl = Math.max(win(t, 23.15, 23.6, 0.08), win(t, 53.45, 53.95, 0.08), win(t, 79.85, 80.3, 0.08));
+  const fl = Math.max(win(t, 23.8, 24.25, 0.08), win(t, 53.8, 54.3, 0.08), win(t, 79.3, 79.75, 0.08));
   $('flash').style.opacity = fl;
-  const fim = prog(t, 102.0, 102.8); $('fim').style.opacity = fim;
+  const fim = prog(t, 102.7, 103.4); $('fim').style.opacity = fim;
   $('marca').style.opacity = 1 - fim; tagEl.style.opacity *= (1 - fim);
   renderer.render(scene, cam);
 };

@@ -95,7 +95,7 @@ if len(sys.argv) > 1:
     voz = ler(sys.argv[1])
     env = lp(np.abs(voz[:, 0]), 3) ; env = np.convolve(env, np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
     duck = 1 - 0.55 * np.clip(env / (env.max() * 0.15 + 1e-9), 0, 1)
-    mix = mus * duck[:, None] + voz * 1.0
+    mix = mus * duck[:, None] + voz * 1.8
 mix += fx[:, None] * 0.7
 pk = np.abs(mix).max(); mix = np.tanh(1.2 * mix / pk) * 0.9
 out = os.path.join(D, 'assets', 'audio_final.wav')
